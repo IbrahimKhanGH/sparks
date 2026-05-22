@@ -21,6 +21,10 @@ export const metadata = {
       "Richardson & Plano's loud, late-night smoke shop. Vapes, glass, CBD, kratom & more. In-store only.",
     type: "website",
   },
+  icons: {
+    icon: "/sparkslogo.png",
+    apple: "/sparkslogo.png",
+  },
 };
 
 export const viewport = {
@@ -41,7 +45,6 @@ export default function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Bangers&family=Luckiest+Guy&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800&display=swap"
           rel="stylesheet"
         />
-        <link rel="icon" href="/sparkslogo.png" />
       </head>
       <body>{children}</body>
     </html>
