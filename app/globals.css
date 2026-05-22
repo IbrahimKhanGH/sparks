@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Fonts loaded via <link> in layout (Luckiest Guy, Bangers, Nunito) ---- */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-sky2 text-ink font-body antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Outline-y, signage-style headings */
+  h1, h2, h3 {
+    @apply font-display tracking-wide;
+  }
+  ::selection {
+    background: #ffc928;
+    color: #111111;
+  }
+}
+
+@layer components {
+  /* ----------------------------- Buttons ----------------------------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-display uppercase
+           tracking-wide text-base sm:text-lg border-[3px] border-ink rounded-2xl
+           px-6 py-3 shadow-comic transition-all duration-150 select-none cursor-pointer;
+  }
+  .btn:hover {
+    @apply -translate-x-[2px] -translate-y-[2px] shadow-comic-lg;
+  }
+  .btn:active {
+    @apply translate-x-[3px] translate-y-[3px] shadow-comic-sm;
+  }
+  .btn-yellow { @apply bg-comic text-ink; }
+  .btn-blue   { @apply bg-electric text-white; }
+  .btn-red    { @apply bg-sparkred text-white; }
+  .btn-white  { @apply bg-white text-ink; }
+  .btn-ink    { @apply bg-ink text-white; }
+
+  /* --------------------------- Sticker card -------------------------- */
+  .sticker {
+    @apply bg-white border-[3px] border-ink rounded-3xl shadow-comic;
+  }
+
+  /* ----------------------- Section heading style --------------------- */
+  .heading-outline {
+    color: #fff;
+    text-shadow:
+      -2px -2px 0 #111, 2px -2px 0 #111, -2px 2px 0 #111, 2px 2px 0 #111,
+      0 5px 0 #111, 5px 5px 0 rgba(17, 17, 17, 0.25);
+  }
+  .heading-outline-yellow {
+    color: #ffc928;
+    text-shadow:
+      -2px -2px 0 #111, 2px -2px 0 #111, -2px 2px 0 #111, 2px 2px 0 #111,
+      0 5px 0 #111, 5px 5px 0 rgba(17, 17, 17, 0.25);
+  }
+}
+
+@layer utilities {
+  /* Comic halftone dot texture overlay */
+  .halftone {
+    background-image: radial-gradient(#111 1.1px, transparent 1.4px);
+    background-size: 14px 14px;
+  }
+
+  /* Subtle grain on top of colored sections */
+  .grain {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.4px);
+    background-size: 9px 9px;
+  }
+
+  /* The van's electric/sky-blue diagonal band field */
+  .van-bg {
+    background-color: #2d9cff;
+    background-image: linear-gradient(155deg, #7edcff 0%, #2d9cff 48%, #1c7bd6 100%);
+  }
+
+  /* Comic sunburst rays (yellow), used behind the hero mascot/logo */
+  .sunburst {
+    background: repeating-conic-gradient(
+      from 0deg,
+      #ffc928 0deg 11deg,
+      #ffd75c 11deg 22deg
+    );
+  }
+
+  /* A thick text outline for graffiti-style words */
+  .text-stroke {
+    -webkit-text-stroke: 2px #111;
+    paint-order: stroke fill;
+  }
+
+  .drag-none {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+}
